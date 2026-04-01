@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Streamit Movie Showcase</title>
+  <meta name="description" content="A Tailwind-powered restyle inspired by the StreamIT movie template.">
+  <link rel="shortcut icon" href="https://templates.iqonic.design/streamit-dist/frontend/html/assets/images/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./tailwind.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="bg-streamBody font-sans text-streamMuted antialiased">
+  <div class="fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute inset-x-0 top-0 h-[38rem] bg-[radial-gradient(circle_at_top,rgba(229,9,20,0.22),transparent_46%)]"></div>
+    <div class="absolute inset-0 bg-[linear-gradient(180deg,#000_0%,#090809_18%,#090809_100%)]"></div>
+  </div>
+
+  <header class="sticky top-0 z-50 border-b border-white/5 bg-black/70 backdrop-blur-xl">
+    <div class="mx-auto flex w-full max-w-[1600px] items-center justify-between gap-6 px-4 py-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-4 lg:gap-10">
+        <a href="#" class="flex items-center">
+          <img src="https://templates.iqonic.design/streamit-dist/frontend/html/assets/images/logo.png" alt="Streamit" class="h-9 w-auto object-contain">
+        </a>
+        <nav class="hidden items-center gap-7 text-sm font-medium text-white/80 xl:flex" aria-label="Primary">
+          <a href="#hero" class="transition hover:text-white">Home</a>
+          <a href="#top-ten" class="transition hover:text-white">Top 10</a>
+          <a href="#popular" class="transition hover:text-white">Popular</a>
+          <a href="#upcoming" class="transition hover:text-white">Upcoming</a>
+          <a href="#recommended" class="transition hover:text-white">Recommended</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button type="button" class="hidden items-center gap-2 rounded-md border border-yellow-400/20 bg-yellow-400/10 px-3 py-2 text-sm font-medium text-yellow-300 transition hover:bg-yellow-400/15 md:inline-flex">
+          <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-yellow-400/20 text-xs">+</span>
+          <span>Subscribe</span>
+        </button>
+        <button type="button" class="icon-button" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 4.03 11.6l4.44 4.43 1.41-1.41-4.43-4.44A6.5 6.5 0 0 0 10.5 4Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/></svg>
+        </button>
+        <button type="button" class="icon-button hidden sm:inline-flex" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a5 5 0 0 0-5 5v2.09c0 .7-.24 1.38-.68 1.92L4.6 14.1A1 1 0 0 0 5.38 16h13.24a1 1 0 0 0 .78-1.9l-1.72-2.09a3 3 0 0 1-.68-1.91V8a5 5 0 0 0-5-5Zm0 18a3 3 0 0 0 2.82-2H9.18A3 3 0 0 0 12 21Z"/></svg>
+        </button>
+        <button type="button" class="flex items-center gap-3 rounded-full border border-white/10 bg-white/5 p-1.5 pl-1.5 pr-3 transition hover:bg-white/10">
+          <img src="https://templates.iqonic.design/streamit-dist/frontend/html/assets/images/user/user6.jpg" alt="Marvin McKinney" class="h-9 w-9 rounded-full object-cover">
+          <span class="hidden text-sm font-medium text-white sm:block">Marvin McKinney</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="relative">
+      <div class="relative min-h-[78vh] overflow-hidden lg:min-h-[860px]">
+        <div id="hero-slides" class="absolute inset-0"></div>
+        <div class="relative z-10 mx-auto flex min-h-[78vh] w-full max-w-[1600px] items-end px-4 pb-10 pt-24 sm:px-6 md:pb-14 lg:min-h-[860px] lg:px-8 lg:pb-20">
+          <div class="grid w-full gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-end">
+            <div class="max-w-3xl">
+              <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.36em] text-white/70">Movie Premiere</p>
+              <h1 id="hero-title" class="texture-title text-5xl font-black uppercase leading-none tracking-tight text-white sm:text-6xl lg:text-8xl"></h1>
+              <div id="hero-meta" class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-white/90"></div>
+              <p id="hero-description" class="mt-6 max-w-2xl text-sm leading-7 text-white/78 sm:text-base"></p>
+              <div class="mt-8 flex flex-wrap items-center gap-4">
+                <a id="hero-play" href="#" class="hero-button hero-button-primary">
+                  <span>Play Now</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12l10-6-10-6Z"/></svg>
+                </a>
+                <a id="hero-trailer" href="#" class="hero-button hero-button-secondary" target="_blank" rel="noreferrer">
+                  <span>Watch Trailer</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8.64v6.72L15.27 12 10 8.64ZM12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8Z"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="relative hidden lg:block">
+              <div class="rounded-[28px] border border-white/10 bg-black/25 p-4 shadow-glow backdrop-blur-sm">
+                <div class="mb-4 flex items-center justify-between">
+                  <p class="text-xs font-semibold uppercase tracking-[0.32em] text-white/55">Now Showing</p>
+                  <div class="flex items-center gap-2">
+                    <button type="button" id="hero-prev" class="slider-arrow" aria-label="Previous slide">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.7 6.3-1.4-1.4L6.2 12l7.1 7.1 1.4-1.4L9 12l5.7-5.7Z"/></svg>
+                    </button>
+                    <button type="button" id="hero-next" class="slider-arrow" aria-label="Next slide">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.3 17.7 1.4 1.4 7.1-7.1-7.1-7.1-1.4 1.4L15 12l-5.7 5.7Z"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <div id="hero-thumbs" class="space-y-3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="top-ten" class="section-shell">
+      <div class="section-header">
+        <h2 class="section-title">Top 10 Movies To Watch</h2>
+      </div>
+      <div id="top-ten-grid" class="rank-grid"></div>
+    </section>
+
+    <section id="popular" class="section-shell">
+      <div class="section-header">
+        <h2 class="section-title">Popular Movies</h2>
+        <div class="section-actions">
+          <button type="button" class="slider-arrow rail-arrow" data-direction="-1" data-target="popular-grid" aria-label="Scroll popular movies left">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.7 6.3-1.4-1.4L6.2 12l7.1 7.1 1.4-1.4L9 12l5.7-5.7Z"/></svg>
+          </button>
+          <button type="button" class="slider-arrow rail-arrow" data-direction="1" data-target="popular-grid" aria-label="Scroll popular movies right">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.3 17.7 1.4 1.4 7.1-7.1-7.1-7.1-1.4 1.4L15 12l-5.7 5.7Z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="popular-grid" class="rail-scroll"></div>
+    </section>
+
+    <section id="upcoming" class="section-shell">
+      <div class="section-header">
+        <h2 class="section-title">Upcoming Movies</h2>
+        <div class="section-actions">
+          <button type="button" class="slider-arrow rail-arrow" data-direction="-1" data-target="upcoming-grid" aria-label="Scroll upcoming movies left">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.7 6.3-1.4-1.4L6.2 12l7.1 7.1 1.4-1.4L9 12l5.7-5.7Z"/></svg>
+          </button>
+          <button type="button" class="slider-arrow rail-arrow" data-direction="1" data-target="upcoming-grid" aria-label="Scroll upcoming movies right">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.3 17.7 1.4 1.4 7.1-7.1-7.1-7.1-1.4 1.4L15 12l-5.7 5.7Z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="upcoming-grid" class="rail-scroll"></div>
+    </section>
+
+    <section id="latest" class="section-shell">
+      <div class="section-header">
+        <h2 class="section-title">Specials &amp; Latest Movies</h2>
+        <div class="section-actions">
+          <button type="button" class="slider-arrow rail-arrow" data-direction="-1" data-target="latest-grid" aria-label="Scroll latest movies left">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.7 6.3-1.4-1.4L6.2 12l7.1 7.1 1.4-1.4L9 12l5.7-5.7Z"/></svg>
+          </button>
+          <button type="button" class="slider-arrow rail-arrow" data-direction="1" data-target="latest-grid" aria-label="Scroll latest movies right">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.3 17.7 1.4 1.4 7.1-7.1-7.1-7.1-1.4 1.4L15 12l-5.7 5.7Z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="latest-grid" class="rail-scroll rail-scroll-landscape"></div>
+    </section>
+
+    <section id="recommended" class="section-shell">
+      <div class="section-header">
+        <h2 class="section-title">Movies Recommended For You</h2>
+        <div class="section-actions">
+          <button type="button" class="slider-arrow rail-arrow" data-direction="-1" data-target="recommended-grid" aria-label="Scroll recommended movies left">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.7 6.3-1.4-1.4L6.2 12l7.1 7.1 1.4-1.4L9 12l5.7-5.7Z"/></svg>
+          </button>
+          <button type="button" class="slider-arrow rail-arrow" data-direction="1" data-target="recommended-grid" aria-label="Scroll recommended movies right">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.3 17.7 1.4 1.4 7.1-7.1-7.1-7.1-1.4 1.4L15 12l-5.7 5.7Z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="recommended-grid" class="rail-scroll"></div>
+    </section>
+  </main>
+
+  <footer class="mt-16 border-t border-white/6 bg-[#0d0c0d]">
+    <div class="mx-auto grid w-full max-w-[1600px] gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.2fr_.8fr_.8fr_.8fr_1.1fr] lg:px-8">
+      <div>
+        <img src="https://templates.iqonic.design/streamit-dist/frontend/html/assets/images/logo.png" alt="Streamit" class="h-10 w-auto">
+        <p class="mt-6 text-sm leading-7 text-white/65">Email us: <span class="text-white">customer@streamit.com</span></p>
+        <p class="mt-2 text-sm text-white/55">Helpline Number</p>
+        <a href="tel:+4805550103" class="mt-2 inline-block text-2xl font-semibold text-white transition hover:text-streamRed">+(480) 555-0103</a>
+      </div>
+
+      <div>
+        <h3 class="footer-title">Movies To Watch</h3>
+        <ul class="footer-links">
+          <li><a href="#top-ten">Top trending</a></li>
+          <li><a href="#recommended">Recommended</a></li>
+          <li><a href="#popular">Popular</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-title">Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="#hero">Contact us</a></li>
+          <li><a href="#hero">Pricing plan</a></li>
+          <li><a href="#hero">Blog</a></li>
+          <li><a href="#hero">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-title">About Company</h3>
+        <ul class="footer-links">
+          <li><a href="#hero">About us</a></li>
+          <li><a href="#hero">Shop</a></li>
+          <li><a href="#hero">Terms and Use</a></li>
+          <li><a href="#hero">Privacy policy</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-title">Subscribe Newsletter</h3>
+        <form id="newsletter-form" class="mt-6 flex overflow-hidden rounded-md border border-white/10 bg-black/40">
+          <input type="email" name="email" placeholder="Email" class="min-w-0 flex-1 border-0 bg-transparent px-4 py-3 text-sm text-white placeholder:text-white/35 focus:outline-none">
+          <button type="submit" class="bg-streamRed px-5 text-xs font-bold uppercase tracking-[0.24em] text-white transition hover:bg-[#c70711]">Subscribe</button>
+        </form>
+        <div class="mt-8 flex items-center gap-3">
+          <p class="text-sm font-medium text-white">Follow Us:</p>
+          <div class="flex gap-2">
+            <a href="https://www.facebook.com/" class="social-button" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 8H16V4h-2.5C10.46 4 9 5.79 9 8.64V11H6v4h3v5h4v-5h3l1-4h-4V8.9c0-.62.2-.9.5-.9Z"/></svg></a>
+            <a href="https://twitter.com/" class="social-button" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 3H22l-6.77 7.73L23 21h-6.1l-4.77-6.23L6.68 21H3.56l7.23-8.26L1 3h6.25l4.3 5.68L18.9 3Zm-1.07 16h1.69L6.33 4.9H4.51L17.83 19Z"/></svg></a>
+            <a href="https://www.instagram.com/" class="social-button" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5Zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5Zm5.25-3A1.25 1.25 0 1 1 16 7.75a1.25 1.25 0 0 1 1.25-1.25Z"/></svg></a>
+            <a href="https://github.com/" class="social-button" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.88c-2.78.61-3.37-1.18-3.37-1.18a2.65 2.65 0 0 0-1.11-1.46c-.91-.62.07-.61.07-.61a2.1 2.1 0 0 1 1.53 1.03 2.14 2.14 0 0 0 2.91.83 2.13 2.13 0 0 1 .64-1.35c-2.22-.25-4.55-1.11-4.55-4.94a3.85 3.85 0 0 1 1.03-2.67 3.58 3.58 0 0 1 .1-2.63s.84-.27 2.75 1.02a9.46 9.46 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.37.84.4 1.8.1 2.63a3.84 3.84 0 0 1 1.02 2.67c0 3.84-2.34 4.69-4.57 4.94a2.4 2.4 0 0 1 .69 1.87v2.77c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-white/6">
+      <div class="mx-auto flex w-full max-w-[1600px] flex-col gap-8 px-4 py-6 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+        <p class="max-w-3xl text-sm leading-6 text-white/55">&copy; <span id="current-year"></span> <span class="font-semibold text-streamRed">STREAMIT.</span> All Rights Reserved. All videos and shows on this platform are trademarks of Streamit Inc.</p>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#" class="block overflow-hidden rounded-md border border-white/10 bg-white/5 p-1.5 transition hover:bg-white/10">
+            <img src="https://templates.iqonic.design/streamit-dist/frontend/html/assets/images/footer/play-store.webp" alt="Download on Play Store" class="h-10 w-auto object-contain">
+          </a>
+          <a href="#" class="block overflow-hidden rounded-md border border-white/10 bg-white/5 p-1.5 transition hover:bg-white/10">
+            <img src="https://templates.iqonic.design/streamit-dist/frontend/html/assets/images/footer/app-store.webp" alt="Download on App Store" class="h-10 w-auto object-contain">
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-footer-nav lg:hidden" aria-label="Mobile Footer Navigation">
+    <a href="#popular" class="mobile-footer-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3V5Zm2 2v10h14V7H5Zm2 2h4v6H7V9Zm6 0h4v2h-4V9Zm0 4h4v2h-4v-2Z"/></svg><span>Movies</span></a>
+    <a href="#latest" class="mobile-footer-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H4V5Zm2 2v8h12V7H6Zm2 10h8v2H8v-2Z"/></svg><span>Videos</span></a>
+    <a href="#hero" class="mobile-footer-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 4.03 11.6l4.44 4.43 1.41-1.41-4.43-4.44A6.5 6.5 0 0 0 10.5 4Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/></svg><span>Search</span></a>
+    <a href="#recommended" class="mobile-footer-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H4V5Zm2 2v8h12V7H6Zm1 11h10v2H7v-2Z"/></svg><span>TV Shows</span></a>
+    <a href="#hero" class="mobile-footer-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a5 5 0 0 0-5 5v1a4 4 0 0 1-1.17 2.83l-.54.54A3 3 0 0 0 7.41 18h9.18a3 3 0 0 0 2.12-5.12l-.54-.54A4 4 0 0 1 17 9V8a5 5 0 0 0-5-5Zm0 17a3 3 0 0 1-2.82-2h5.64A3 3 0 0 1 12 20Z"/></svg><span>Profile</span></a>
+  </nav>
+
+  <div id="toast" class="pointer-events-none fixed bottom-24 right-4 z-[70] translate-y-4 rounded-xl border border-white/10 bg-black/85 px-4 py-3 text-sm text-white opacity-0 shadow-card transition-all duration-300 lg:bottom-6">Added to watchlist</div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
